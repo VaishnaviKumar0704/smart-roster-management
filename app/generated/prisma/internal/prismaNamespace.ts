@@ -1129,7 +1129,8 @@ export const RosterEntryScalarFieldEnum = {
   id: 'id',
   employeeId: 'employeeId',
   date: 'date',
-  status: 'status'
+  status: 'status',
+  locked: 'locked'
 } as const
 
 export type RosterEntryScalarFieldEnum = (typeof RosterEntryScalarFieldEnum)[keyof typeof RosterEntryScalarFieldEnum]

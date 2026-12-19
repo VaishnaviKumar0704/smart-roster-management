@@ -29,6 +29,7 @@ export type RosterEntryMinAggregateOutputType = {
   employeeId: string | null
   date: Date | null
   status: $Enums.RosterStatus | null
+  locked: boolean | null
 }
 
 export type RosterEntryMaxAggregateOutputType = {
@@ -36,6 +37,7 @@ export type RosterEntryMaxAggregateOutputType = {
   employeeId: string | null
   date: Date | null
   status: $Enums.RosterStatus | null
+  locked: boolean | null
 }
 
 export type RosterEntryCountAggregateOutputType = {
@@ -43,6 +45,7 @@ export type RosterEntryCountAggregateOutputType = {
   employeeId: number
   date: number
   status: number
+  locked: number
   _all: number
 }
 
@@ -52,6 +55,7 @@ export type RosterEntryMinAggregateInputType = {
   employeeId?: true
   date?: true
   status?: true
+  locked?: true
 }
 
 export type RosterEntryMaxAggregateInputType = {
@@ -59,6 +63,7 @@ export type RosterEntryMaxAggregateInputType = {
   employeeId?: true
   date?: true
   status?: true
+  locked?: true
 }
 
 export type RosterEntryCountAggregateInputType = {
@@ -66,6 +71,7 @@ export type RosterEntryCountAggregateInputType = {
   employeeId?: true
   date?: true
   status?: true
+  locked?: true
   _all?: true
 }
 
@@ -146,6 +152,7 @@ export type RosterEntryGroupByOutputType = {
   employeeId: string
   date: Date
   status: $Enums.RosterStatus
+  locked: boolean
   _count: RosterEntryCountAggregateOutputType | null
   _min: RosterEntryMinAggregateOutputType | null
   _max: RosterEntryMaxAggregateOutputType | null
@@ -174,6 +181,7 @@ export type RosterEntryWhereInput = {
   employeeId?: Prisma.StringFilter<"RosterEntry"> | string
   date?: Prisma.DateTimeFilter<"RosterEntry"> | Date | string
   status?: Prisma.EnumRosterStatusFilter<"RosterEntry"> | $Enums.RosterStatus
+  locked?: Prisma.BoolFilter<"RosterEntry"> | boolean
   employee?: Prisma.XOR<Prisma.EmployeeScalarRelationFilter, Prisma.EmployeeWhereInput>
 }
 
@@ -182,6 +190,7 @@ export type RosterEntryOrderByWithRelationInput = {
   employeeId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  locked?: Prisma.SortOrder
   employee?: Prisma.EmployeeOrderByWithRelationInput
 }
 
@@ -194,6 +203,7 @@ export type RosterEntryWhereUniqueInput = Prisma.AtLeast<{
   employeeId?: Prisma.StringFilter<"RosterEntry"> | string
   date?: Prisma.DateTimeFilter<"RosterEntry"> | Date | string
   status?: Prisma.EnumRosterStatusFilter<"RosterEntry"> | $Enums.RosterStatus
+  locked?: Prisma.BoolFilter<"RosterEntry"> | boolean
   employee?: Prisma.XOR<Prisma.EmployeeScalarRelationFilter, Prisma.EmployeeWhereInput>
 }, "id" | "employeeId_date">
 
@@ -202,6 +212,7 @@ export type RosterEntryOrderByWithAggregationInput = {
   employeeId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  locked?: Prisma.SortOrder
   _count?: Prisma.RosterEntryCountOrderByAggregateInput
   _max?: Prisma.RosterEntryMaxOrderByAggregateInput
   _min?: Prisma.RosterEntryMinOrderByAggregateInput
@@ -215,12 +226,14 @@ export type RosterEntryScalarWhereWithAggregatesInput = {
   employeeId?: Prisma.StringWithAggregatesFilter<"RosterEntry"> | string
   date?: Prisma.DateTimeWithAggregatesFilter<"RosterEntry"> | Date | string
   status?: Prisma.EnumRosterStatusWithAggregatesFilter<"RosterEntry"> | $Enums.RosterStatus
+  locked?: Prisma.BoolWithAggregatesFilter<"RosterEntry"> | boolean
 }
 
 export type RosterEntryCreateInput = {
   id?: string
   date: Date | string
   status: $Enums.RosterStatus
+  locked?: boolean
   employee: Prisma.EmployeeCreateNestedOneWithoutRosterEntriesInput
 }
 
@@ -229,12 +242,14 @@ export type RosterEntryUncheckedCreateInput = {
   employeeId: string
   date: Date | string
   status: $Enums.RosterStatus
+  locked?: boolean
 }
 
 export type RosterEntryUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumRosterStatusFieldUpdateOperationsInput | $Enums.RosterStatus
+  locked?: Prisma.BoolFieldUpdateOperationsInput | boolean
   employee?: Prisma.EmployeeUpdateOneRequiredWithoutRosterEntriesNestedInput
 }
 
@@ -243,6 +258,7 @@ export type RosterEntryUncheckedUpdateInput = {
   employeeId?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumRosterStatusFieldUpdateOperationsInput | $Enums.RosterStatus
+  locked?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type RosterEntryCreateManyInput = {
@@ -250,12 +266,14 @@ export type RosterEntryCreateManyInput = {
   employeeId: string
   date: Date | string
   status: $Enums.RosterStatus
+  locked?: boolean
 }
 
 export type RosterEntryUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumRosterStatusFieldUpdateOperationsInput | $Enums.RosterStatus
+  locked?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type RosterEntryUncheckedUpdateManyInput = {
@@ -263,6 +281,7 @@ export type RosterEntryUncheckedUpdateManyInput = {
   employeeId?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumRosterStatusFieldUpdateOperationsInput | $Enums.RosterStatus
+  locked?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type RosterEntryListRelationFilter = {
@@ -285,6 +304,7 @@ export type RosterEntryCountOrderByAggregateInput = {
   employeeId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  locked?: Prisma.SortOrder
 }
 
 export type RosterEntryMaxOrderByAggregateInput = {
@@ -292,6 +312,7 @@ export type RosterEntryMaxOrderByAggregateInput = {
   employeeId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  locked?: Prisma.SortOrder
 }
 
 export type RosterEntryMinOrderByAggregateInput = {
@@ -299,6 +320,7 @@ export type RosterEntryMinOrderByAggregateInput = {
   employeeId?: Prisma.SortOrder
   date?: Prisma.SortOrder
   status?: Prisma.SortOrder
+  locked?: Prisma.SortOrder
 }
 
 export type RosterEntryCreateNestedManyWithoutEmployeeInput = {
@@ -351,12 +373,14 @@ export type RosterEntryCreateWithoutEmployeeInput = {
   id?: string
   date: Date | string
   status: $Enums.RosterStatus
+  locked?: boolean
 }
 
 export type RosterEntryUncheckedCreateWithoutEmployeeInput = {
   id?: string
   date: Date | string
   status: $Enums.RosterStatus
+  locked?: boolean
 }
 
 export type RosterEntryCreateOrConnectWithoutEmployeeInput = {
@@ -393,30 +417,35 @@ export type RosterEntryScalarWhereInput = {
   employeeId?: Prisma.StringFilter<"RosterEntry"> | string
   date?: Prisma.DateTimeFilter<"RosterEntry"> | Date | string
   status?: Prisma.EnumRosterStatusFilter<"RosterEntry"> | $Enums.RosterStatus
+  locked?: Prisma.BoolFilter<"RosterEntry"> | boolean
 }
 
 export type RosterEntryCreateManyEmployeeInput = {
   id?: string
   date: Date | string
   status: $Enums.RosterStatus
+  locked?: boolean
 }
 
 export type RosterEntryUpdateWithoutEmployeeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumRosterStatusFieldUpdateOperationsInput | $Enums.RosterStatus
+  locked?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type RosterEntryUncheckedUpdateWithoutEmployeeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumRosterStatusFieldUpdateOperationsInput | $Enums.RosterStatus
+  locked?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type RosterEntryUncheckedUpdateManyWithoutEmployeeInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   status?: Prisma.EnumRosterStatusFieldUpdateOperationsInput | $Enums.RosterStatus
+  locked?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 
@@ -426,6 +455,7 @@ export type RosterEntrySelect<ExtArgs extends runtime.Types.Extensions.InternalA
   employeeId?: boolean
   date?: boolean
   status?: boolean
+  locked?: boolean
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["rosterEntry"]>
 
@@ -434,6 +464,7 @@ export type RosterEntrySelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   employeeId?: boolean
   date?: boolean
   status?: boolean
+  locked?: boolean
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["rosterEntry"]>
 
@@ -442,6 +473,7 @@ export type RosterEntrySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   employeeId?: boolean
   date?: boolean
   status?: boolean
+  locked?: boolean
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["rosterEntry"]>
 
@@ -450,9 +482,10 @@ export type RosterEntrySelectScalar = {
   employeeId?: boolean
   date?: boolean
   status?: boolean
+  locked?: boolean
 }
 
-export type RosterEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeId" | "date" | "status", ExtArgs["result"]["rosterEntry"]>
+export type RosterEntryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeId" | "date" | "status" | "locked", ExtArgs["result"]["rosterEntry"]>
 export type RosterEntryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
 }
@@ -473,6 +506,7 @@ export type $RosterEntryPayload<ExtArgs extends runtime.Types.Extensions.Interna
     employeeId: string
     date: Date
     status: $Enums.RosterStatus
+    locked: boolean
   }, ExtArgs["result"]["rosterEntry"]>
   composites: {}
 }
@@ -901,6 +935,7 @@ export interface RosterEntryFieldRefs {
   readonly employeeId: Prisma.FieldRef<"RosterEntry", 'String'>
   readonly date: Prisma.FieldRef<"RosterEntry", 'DateTime'>
   readonly status: Prisma.FieldRef<"RosterEntry", 'RosterStatus'>
+  readonly locked: Prisma.FieldRef<"RosterEntry", 'Boolean'>
 }
     
 

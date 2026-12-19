@@ -22,9 +22,9 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@types/pg": "^8.15.5",
     "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
+    "@types/node": "^22.20.8",
+    "@types/pg": "^8.15.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
