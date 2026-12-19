@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OperatingRule {
+  ALL_365
+  DAILY_EXCEPT_HOLIDAYS
+  MON_SAT_EXCEPT_HOLIDAYS
+}
+
+enum LeaveType {
+  PLANNED_LEAVE
+  COMP_OFF
+}
+
+enum LeaveStatus {
+  APPROVED
+  PENDING
+}
+
+enum RosterStatus {
+  WORKING
+  WEEKLY_OFF
+  HOLIDAY
+  LEAVE
+  COMP_OFF
+}
+
+model Pod {
+  id      String     @id @default(cuid())
+  name    String
+  leadId  String?
+  lead    Employee?  @relation("PodLead", fields: [leadId], references: [id], onDelete: SetNull)
+  members Employee[] @relation("PodMembers")
+
+  @@index([leadId])
+}
+
+model Employee {
+  id                  String        @id @default(cuid())
+  name                String
+  email               String        @unique
+  podId               String
+  pod                 Pod           @relation("PodMembers", fields: [podId], references: [id])
+  weeklyOffPreference String?
+  active              Boolean       @default(true)
+  ledPods             Pod[]         @relation("PodLead")
+  assignments         Assignment[]
+  leaves              Leave[]
+  rosterEntries       RosterEntry[]
+
+  @@index([podId])
+}
+
+model Brand {
+  id        String    @id @default(cuid())
+  name      String
+  processes Process[]
+}
+
+model Process {
+  id                String         @id @default(cuid())
+  brandId           String
+  brand             Brand          @relation(fields: [brandId], references: [id])
+  name              String
+  operatingRule     OperatingRule
+  minStaffPerDay    Int            @default(1)
+  minStaffOverrides Json?
+  assignments       Assignment[]
+
+  @@unique([brandId, name])
+  @@index([brandId])
+}
+
+model Assignment {
+  id         String   @id @default(cuid())
+  employeeId String
+  processId  String
+  employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  process    Process  @relation(fields: [processId], references: [id], onDelete: Cascade)
+
+  @@unique([employeeId, processId])
+  @@index([processId])
+}
+
+model Holiday {
+  id   String   @id @default(cuid())
+  date DateTime @unique @db.Date
+  name String
+}
+
+model Leave {
+  id         String     @id @default(cuid())
+  employeeId String
+  employee   Employee   @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  date       DateTime   @db.Date
+  type       LeaveType
+  status     LeaveStatus @default(PENDING)
+
+  @@index([employeeId, date])
+}
+
+model RosterEntry {
+  id         String       @id @default(cuid())
+  employeeId String
+  employee   Employee     @relation(fields: [employeeId], references: [id], onDelete: Cascade)
+  date       DateTime     @db.Date
+  status     RosterStatus
+
+  @@unique([employeeId, date])
+  @@index([date])
+}
