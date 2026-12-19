@@ -10,6 +10,7 @@ const navigation = [
   { href: "/brands", label: "Brands & processes", icon: "◇" },
   { href: "/assignments", label: "Assignments", icon: "⇄" },
   { href: "/calendar", label: "Calendar & leave", icon: "▦" },
+  { href: "/rules", label: "Rules", icon: "⌁" },
 ];
 
 export function DashboardShell({ children }: { children: ReactNode }) {
