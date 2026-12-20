@@ -12,6 +12,7 @@ const navigation = [
   { href: "/calendar", label: "Calendar & leave", icon: "▦" },
   { href: "/rules", label: "Rules", icon: "⌁" },
   { href: "/roster", label: "Roster", icon: "▤" },
+  { href: "/changes", label: "Changes", icon: "↻" },
   { href: "/validation", label: "Validation", icon: "✓" },
 ];
 
