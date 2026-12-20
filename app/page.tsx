@@ -10,6 +10,12 @@ const destinations = [
   { href: "/calendar", title: "Calendar & leave", description: "Manage company holidays and employee time off.", icon: "▦", color: "bg-[#f3ecf7] text-[#846397]" },
 ];
 
+const rosterActions = [
+  { href: "/roster", title: "Roster", description: "Generate, view and edit the monthly roster.", color: "from-[#a6d9bd] via-[#d0e9da] to-[#eff8f2]", icon: "▤" },
+  { href: "/validation", title: "Validation", description: "Find coverage gaps before publishing", color: "from-[#e6b8b3] via-[#f3d7d3] to-[#fff4f3]", icon: "✓" },
+  { href: "/changes", title: "Changes", description: "Preview and apply leave changes", color: "from-[#c2cee6] via-[#e0e7f4] to-[#f5f7fc]", icon: "↻" },
+];
+
 export default async function Home() {
   await connection();
   const [employees, brands, processes, pods, holidays] = await Promise.all([
@@ -53,15 +59,9 @@ export default async function Home() {
             ))}
           </div>
         </Card>
-        <Card className="overflow-hidden">
-          <div className="h-1.5 bg-gradient-to-r from-[#a6d9bd] via-[#d0e9da] to-[#eff8f2]" />
-          <div className="p-5 sm:p-6">
-            <div className="mb-4 grid size-11 place-items-center rounded-2xl bg-[#eaf5ee] text-xl text-[#4c8a69]">✳</div>
-            <h2 className="text-base font-semibold text-[#26363d]">Roster</h2>
-            <p className="mt-2 text-xs leading-6 text-[#859198]">Once your teams, processes, and time off are in place, roster generation will bring daily coverage together here.</p>
-            <div className="mt-5"><Badge>Coming soon</Badge></div>
-          </div>
-        </Card>
+        <div className="space-y-4">
+          {rosterActions.map((action) => <Link key={action.href} href={action.href} className="group block rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6eaa8b]"><Card className="overflow-hidden transition group-hover:border-[#c8dfd1]"><div className={`h-1.5 bg-gradient-to-r ${action.color}`} /><div className="flex items-start gap-3 p-5 sm:p-6"><div className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f2f6f4] text-lg text-[#4c7562]">{action.icon}</div><div><h2 className="text-sm font-semibold text-[#26363d]">{action.title}</h2><p className="mb-0 mt-1.5 text-xs leading-5 text-[#859198]">{action.description}</p></div></div></Card></Link>)}
+        </div>
       </div>
     </>
   );
