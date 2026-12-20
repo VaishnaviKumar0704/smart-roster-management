@@ -2,7 +2,7 @@
 
 A browser-based tool that helps an operations manager plan, generate, validate and manage monthly rosters for 30+ employees across multiple brands, processes and pods.
 
-- **Live app:** `<PASTE YOUR VERCEL URL HERE>`
+- **Live app:** `https://smart-roster-management-lyart.vercel.app/`
 - **Login:** none required (single "Team admin" workspace)
 - **Sample month to explore:** January 2027 (the roster is already generated and saved)
 
